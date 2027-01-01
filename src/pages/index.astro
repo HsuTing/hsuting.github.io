@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import NowStop from '../components/NowStop.astro';
 // Last, so the narrow-screen rules win over the component styles.
 import '../styles/responsive.css';
 ---
@@ -10,8 +11,9 @@ import '../styles/responsive.css';
   <button id="theme" type="button"></button>
 
   <main>
-    <div class="rope" aria-hidden="true"><div class="gauge"><i></i></div></div>
+    <div class="rope" aria-hidden="true"><div class="gauge"><span id="year">2026</span><i></i></div></div>
     <Hero />
+    <NowStop />
   </main>
 </Layout>
 

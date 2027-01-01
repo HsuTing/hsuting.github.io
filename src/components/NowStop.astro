@@ -1,0 +1,79 @@
+---
+---
+  <section class="shallow s1" data-year="2026">
+    <article class="inner stop wide">
+      <p class="when">Now</p>
+      <h2>Finding my own way to work with AI</h2>
+      <p>Everyone’s still figuring out how to work with AI, and this is what I’ve landed on so far. It might not be the right way, but it works for me, both on my own stuff and at work.</p>
+      <p>It’s a state machine with agents working inside it. If code can check something, I don’t leave it to an agent. And when it hits a case I didn’t plan for, it stops and asks me. Sometimes it needs a new path, sometimes the agent just got it wrong. The more it runs, the steadier it gets.</p>
+      <p class="role">Full Stack Engineer at Expo, since 2022</p>
+      <div class="maphead loophead"><p id="looplabel" aria-live="polite"></p><div><button id="wrong" class="pill" type="button">Agent got it wrong</button><button id="next" class="pill" type="button"></button></div></div>
+      <div id="loop" aria-hidden="true">
+        <i id="shortcut"></i>
+        <div class="state agent">Write<small>agent</small></div>
+        <div class="state code">Check<small>code</small></div>
+        <div class="state done">Done</div>
+        <div class="state me">Ask me</div>
+        <i id="task"></i>
+      </div>
+    </article>
+  </section>
+
+<style is:global>
+.shallow{min-height:70vh}
+.s1{background:linear-gradient(var(--w1),color-mix(in srgb,var(--w1),var(--w2)))}
+
+/* a small state machine that gains a path when it meets a case it has none for */
+.loophead div{display:flex;gap:.6rem}
+#loop{position:relative;display:grid;grid-template:2.2rem 9rem 5rem / repeat(3,1fr);gap:0 2.2rem}
+.state{position:relative;grid-row:2;padding:.7rem .9rem;border-radius:1rem;color:#fff;font-weight:700;line-height:1.25}
+.state small{display:block;font-size:1rem;font-weight:400}
+.agent{background:#1d6873}
+.code{background:#2b5f86;border-radius:.2rem}
+.done{background:#6a5478}
+.agent::after,.code::after{content:"";position:absolute;left:calc(100% + .35rem);top:50%;width:1.5rem;height:.9rem;translate:0 -50%;background:var(--now);clip-path:polygon(0 38%,55% 38%,55% 0,100% 50%,55% 100%,55% 62%,0 62%)}
+#loop{--now:var(--ink)}
+.state.me{grid-area:3/1/4/4;margin-top:.9rem;display:flex;align-items:center;padding-left:calc(33.3% + 1.4rem);color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.state.me.on{background:var(--buoy);color:var(--on-buoy)}
+#shortcut{grid-area:1/1/2/4;margin:.3rem calc((100% - 4.4rem)/6) .2rem;border:3px solid var(--buoy);border-bottom:0;border-radius:1rem 1rem 0 0;position:relative;clip-path:inset(-1rem calc(100% + 2px) -1rem -1rem);transition:clip-path .7s}
+#shortcut::after{content:"";position:absolute;right:-.6rem;bottom:-.2rem;border:.5rem solid transparent;border-top:.65rem solid var(--buoy);border-bottom:0}
+#shortcut.on{clip-path:inset(-1rem -1rem -1rem -1rem)}
+#task{position:absolute;left:0;top:0;width:2.5rem;height:3.1rem;border-radius:.45rem;background:repeating-linear-gradient(#0d2b33 0 .2rem,transparent .2rem .6rem) .5rem .65rem/1.5rem 1.9rem no-repeat,#fff;box-shadow:0 0 0 3px #0d2b33;translate:var(--x,0) var(--y,0);transition:translate .55s cubic-bezier(.4,0,.2,1)}
+</style>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// State machine: the second task asks for a path that is not there, and the visitor decides who is right
+const turns = {
+  write: [0, 'An agent writes it', 'Next', 'check'],
+  check: [1, 'Code checks it', 'Next', 'done'],
+  done: [2, 'Done. Here comes another one', 'Next', 'skip'],
+  skip: [0, 'The agent says no check needed', 'Next', 'ask'],
+  ask: [3, 'No path for that, so it asks me', 'Add a path', 'added'],
+  added: [0, 'Now it knows the way', 'Next', 'straight'],
+  straight: [2, 'Straight to done', 'Start over', 'write'],
+  wrong: [1, 'It did need a check', 'Next', 'same'],
+  same: [2, 'Done, no new path needed', 'Start over', 'write'],
+};
+const task = $('#task');
+const states = [...document.querySelectorAll('.state')];
+let turn = 'write';
+const showTurn = () => {
+  const [at, line, action] = turns[turn];
+  const box = states[at];
+  const column = at === 3 ? states[0] : box;
+  const rest = at === 3 ? (box.offsetHeight - task.offsetHeight) / 2 : 16;
+  task.style.setProperty('--x', `${column.offsetLeft + (column.offsetWidth - task.offsetWidth) / 2}px`);
+  task.style.setProperty('--y', `${box.offsetTop + box.offsetHeight - task.offsetHeight - rest}px`);
+  states[3].classList.toggle('on', at === 3);
+  $('#shortcut').classList.toggle('on', turn === 'added' || turn === 'straight');
+  $('#looplabel').textContent = line;
+  $('#next').textContent = action;
+  $('#wrong').hidden = turn !== 'ask';
+};
+$('#next').onclick = () => { turn = turns[turn][3]; showTurn(); };
+$('#wrong').onclick = () => { turn = 'wrong'; showTurn(); $('#next').focus({ preventScroll: true }); };
+showTurn();
+addEventListener('resize', showTurn);
+</script>

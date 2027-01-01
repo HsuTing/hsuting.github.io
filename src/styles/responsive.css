@@ -1,7 +1,15 @@
 @media (max-width:760px){
   :root{--line:1.5rem;--gap:1.75rem;--logo:10.5rem;--waterline:30svh}
+  .say{min-height:4.4rem}
+  #loop{column-gap:1.6rem}
+  .state{padding:.6rem .7rem}
+  .agent::after,.code::after{left:calc(100% + .2rem);width:1.2rem}
+  .state.me{padding-left:calc(33.3% + 1rem)}
+  #shortcut{margin-inline:calc((100% - 3.2rem)/6)}
+  .loophead{flex-direction:column;align-items:flex-start;gap:.5rem}
   .cat{left:1.25rem}
   .rope{top:calc(var(--waterline) + var(--logo)*.36)}
+  #year{display:none}
   .inner{margin-right:1.25rem}
   .intro{padding-top:6.5rem}
 }

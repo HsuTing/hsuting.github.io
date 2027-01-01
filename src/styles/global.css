@@ -36,3 +36,19 @@ main{position:relative;overflow-x:clip}
 .rope{position:absolute;z-index:2;left:var(--line);top:calc(var(--waterline) + var(--logo)*.33);bottom:0;width:0;border-left:3px solid var(--buoy);margin-left:-1.5px}
 .gauge{position:sticky;top:50vh;width:0;height:0}
 .gauge i{position:absolute;left:-10.5px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--buoy);box-shadow:0 0 0 6px rgb(255 138 76 / .25)}
+#year{position:absolute;right:1.9rem;top:0;transform:translateY(-50%);font-size:clamp(2.25rem,4.6vw,4rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .4s,opacity .4s}
+#year.off{opacity:0}
+.under #year{color:var(--deep-ink)}
+
+/* stops */
+section{padding:16vh 0}
+.stop p{margin-top:.9rem}
+.stop .when{margin:0 0 .3rem;font-weight:700}
+.role{font-weight:700}
+.wide{max-width:50rem}
+.wide>p,.wide>h2{max-width:36rem}
+
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2.6rem;margin:2rem 0 .5rem}
+.maphead p{margin:0}
+
+.pill{background:none;border:2px solid currentColor;border-radius:2rem;padding:.15rem .9rem;white-space:nowrap}

@@ -7,6 +7,8 @@
   .state.me{padding-left:calc(33.3% + 1rem)}
   #shortcut{margin-inline:calc((100% - 3.2rem)/6)}
   .loophead{flex-direction:column;align-items:flex-start;gap:.5rem}
+  #setup li:nth-child(1) a{width:62%}
+  #setup li:nth-child(2) a{width:51%}
   .cat{left:1.25rem}
   .rope{top:calc(var(--waterline) + var(--logo)*.36)}
   #year{display:none}

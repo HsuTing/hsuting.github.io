@@ -1,0 +1,57 @@
+---
+---
+  <section class="shallow s2" data-year="2024">
+    <article class="inner stop wide">
+      <p class="when">2024</p>
+      <h2>My setup, on any machine</h2>
+      <p>I’ve always wanted to get my dev environment onto any machine, fast. It took me a few tries.</p>
+      <p class="role">Side project, since 2016</p>
+      <ol id="setup">
+        <li><a href="https://github.com/mikojs/nixos-config" aria-describedby="why0">nixos-config</a><time>2024 – now</time></li>
+        <li><a href="https://github.com/HsuTing/code-server" aria-describedby="why1">code-server</a><time>2022 – 2023</time></li>
+        <li><a href="https://github.com/HsuTing/setting" aria-describedby="why2">setting</a><time>2016 – 2019</time></li>
+        <li><a href="https://github.com/HsuTing/vimrc" aria-describedby="why3">vimrc</a><time>2016</time></li>
+      </ol>
+      <div id="why">
+        <p id="why0">The best one so far. No more Docker inside Docker, and the same config runs on my Mac and on Windows, through WSL. I still get to my other machines over Tailscale, and I switched to Herdr once AI came in. <a href="https://github.com/mikojs/nixos-config">Open the repo</a></p>
+        <p id="why1">Docker could copy my environment, but I couldn’t pick up my work on another computer. So I put code-server on one machine and got to it from the others over Tailscale. Docker inside Docker was a pain, though. <a href="https://github.com/HsuTing/code-server">Open the repo</a></p>
+        <p id="why2">Turns out the editor wasn’t enough. So I wrote a bunch of scripts to check what I needed, install it and upgrade it. Looking back, it was kind of a mini NixOS. <a href="https://github.com/HsuTing/setting">Open the repo</a></p>
+        <p id="why3">At first I thought sharing my editor settings would be enough. <a href="https://github.com/HsuTing/vimrc">Open the repo</a></p>
+      </div>
+    </article>
+  </section>
+
+<style is:global>
+.s2{background:linear-gradient(color-mix(in srgb,var(--w1),var(--w2)),var(--w2))}
+
+/* the same setup, growing upwards */
+#setup{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.5rem}
+#setup li{display:flex;align-items:center;gap:.9rem}
+#setup a{padding:.8rem 1.1rem;font-weight:700;border-radius:.9rem;background:var(--c);color:#fff;text-decoration:none;line-height:1.3}
+#setup time{font-weight:700;font-variant-numeric:tabular-nums}
+#setup a.on{background:var(--buoy);color:var(--on-buoy)}
+#setup li:nth-child(1) a{--c:#1d6873;width:80%}
+#setup li:nth-child(2) a{--c:#2b5f86;width:62%}
+#setup li:nth-child(3) a{--c:#4a5a86;width:36%}
+#setup li:nth-child(4) a{--c:#6a5478;width:24%}
+
+/* every story takes the same cell, so switching never moves the page */
+#why{display:grid;margin-top:1.1rem;max-width:36rem}
+#why p{grid-area:1/1;margin:0;visibility:hidden}
+#why p.on{visibility:visible}
+@media (hover:hover){#why a{display:none}}
+</style>
+
+<script>
+// Dev environment: pointing at a bar tells its story
+const bars = [...document.querySelectorAll('#setup a')];
+const stories = [...document.querySelectorAll('#why p')];
+const tell = (n) => [bars, stories].forEach((set) => set.forEach((el, i) => el.classList.toggle('on', i === n)));
+bars.forEach((el, i) => {
+  el.onpointerenter = () => tell(i);
+  el.onfocus = () => tell(i);
+  // Without hover a tap has to tell the story, so the repository link moves into the text.
+  el.onclick = (e) => { if (matchMedia('(hover: none)').matches) { e.preventDefault(); tell(i); } };
+});
+tell(0);
+</script>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import NowStop from '../components/NowStop.astro';
+import SetupStop from '../components/SetupStop.astro';
 // Last, so the narrow-screen rules win over the component styles.
 import '../styles/responsive.css';
 ---
@@ -14,6 +15,7 @@ import '../styles/responsive.css';
     <div class="rope" aria-hidden="true"><div class="gauge"><span id="year">2026</span><i></i></div></div>
     <Hero />
     <NowStop />
+    <SetupStop />
   </main>
 </Layout>
 

@@ -1,0 +1,10 @@
+dist
+.astro
+node_modules
+.DS_Store
+*.swp
+
+# Yarn Plug'n'Play
+.pnp.*
+.yarn/*
+!.yarn/releases

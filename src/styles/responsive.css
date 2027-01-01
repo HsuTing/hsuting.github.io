@@ -11,6 +11,8 @@
   #setup li:nth-child(2) a{width:51%}
   .say{min-height:4.4rem}
   .cat{left:1.25rem}
+  #map{height:36rem}
+  .group>button span{top:.4rem}
   .rope{top:calc(var(--waterline) + var(--logo)*.36)}
   #year{display:none}
   .inner{margin-right:1.25rem}

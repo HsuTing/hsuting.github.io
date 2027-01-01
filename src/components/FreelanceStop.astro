@@ -1,0 +1,137 @@
+---
+---
+  <section class="deep d3" data-year="2015">
+    <article class="inner stop wide">
+      <p class="when">2015 – 2017</p>
+      <h2>Building the same thing over and over</h2>
+      <p>I started making web pages in university, and helped out with sites for a few events. Then people I knew started getting client work. They did the design and talked to the clients, and I built the sites.</p>
+      <p>But it was the same stuff every time. I kept wondering how to build a site faster and better, so I started writing my own components and tools. These are from back then.</p>
+      <p class="role">Freelancer</p>
+      <div class="maphead"><p id="maplabel" aria-live="polite">Pick a group to look inside</p><button id="back" class="pill" type="button" hidden>Back to all</button></div>
+      <div id="map" role="group" aria-label="Early repositories by kind"></div>
+    </article>
+  </section>
+
+<style is:global>
+.d3{background:linear-gradient(var(--d2),var(--d3))}
+
+#map{position:relative;height:clamp(24rem,56vh,32rem);overflow:hidden;border-radius:1.1rem}
+.group,.leaf{position:absolute;transition:left .6s,top .6s,width .6s,height .6s,opacity .4s,background-color .2s;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
+.group{border-radius:1rem;overflow:hidden;background:var(--c)}
+.group>button{position:absolute;inset:0;z-index:2;width:100%;border:0;background:none;text-align:left;padding:.75rem 1rem;display:block;border-radius:1rem}
+.group>button:focus-visible{outline-offset:-5px}
+.group>button span{position:absolute;left:1rem;top:.7rem;right:.5rem;font-weight:700;line-height:1.25;color:#fff}
+.group>button:hover{background:rgb(255 255 255 / .09)}
+.leaf{display:flex;align-items:flex-end;padding:.6rem .75rem;border-radius:.6rem;background:rgb(255 255 255 / .1);color:#fff;font-weight:700;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;font-size:1rem}
+.leaf span{opacity:0;transition:opacity .25s}
+.open .leaf span{opacity:1;transition-delay:.3s}
+.open .leaf:hover{background:var(--buoy);color:var(--on-buoy)}
+.open>button{display:none}
+.away{visibility:hidden;opacity:0;transition:left .6s,top .6s,width .6s,height .6s,opacity .4s,visibility 0s .6s}
+</style>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Treemap of early repositories; every repository has the same area
+const groups = [
+  ['The cat-* toolkit', '#1d6873', ['generator-cat', 'cat-components', 'cat-middleware', 'cat-graphql', 'cat-bin', 'cat-utils', 'eslint-config-cat', 'cat-jest']],
+  ['Components before it', '#28716a', ['mdl-form', 'react-mdl-layout', 'react-mdl-page', 'mdl-style', 'react-html-render', 'react-input', 'color', 'parser']],
+  ['Experiments', '#2b5f86', ['react-drawing-pad', 'drawing-pad', 'virtual-keyboard', 'AI-Forum', 'poll', 'ERP', 'open-data', 'blog-v1']],
+  ['Small tools', '#4a5a86', ['post-ajax', 'get-ajax', 'unfold-json', 'web-parse', 'gis', 'signal', 'raw-material-parser', 'cat-time-tracker']],
+  ['Open data', '#6a5478', ['get_data_from_gov', 'treemap_zoom', 'convert2geojson', 'simple-visualization']],
+];
+const map = $('#map');
+const back = $('#back');
+const mapLabel = $('#maplabel');
+let open = -1;
+
+// Squarified layout
+function squarify(values, x, y, w, h) {
+  const out = [];
+  const total = values.reduce((a, b) => a + b, 0);
+  const areas = values.map((v) => (v / total) * w * h);
+  const worst = (row, side) => {
+    const sum = row.reduce((a, b) => a + b, 0);
+    return Math.max(...row.map((a) => Math.max((side * side * a) / (sum * sum), (sum * sum) / (side * side * a))));
+  };
+  while (areas.length) {
+    const side = Math.min(w, h);
+    const row = [areas.shift()];
+    while (areas.length && worst([...row, areas[0]], side) <= worst(row, side)) row.push(areas.shift());
+    const thick = row.reduce((a, b) => a + b, 0) / side;
+    let at = 0;
+    for (const a of row) {
+      const len = a / thick;
+      out.push(w >= h ? [x, y + at, thick, len] : [x + at, y, len, thick]);
+      at += len;
+    }
+    if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
+  }
+  return out;
+}
+const place = (el, [x, y, w, h], gap) => {
+  Object.assign(el.style, { left: `${x + gap}px`, top: `${y + gap}px`, width: `${Math.max(0, w - gap * 2)}px`, height: `${Math.max(0, h - gap * 2)}px` });
+};
+
+const nodes = groups.map(([name, color, repos], i) => {
+  const el = document.createElement('div');
+  el.className = 'group';
+  el.style.setProperty('--c', color);
+  const button = document.createElement('button');
+  button.type = 'button';
+  const label = document.createElement('span');
+  label.textContent = `${name}, ${repos.length}`;
+  button.append(label);
+  button.onclick = () => { open = i; layout(); back.focus({ preventScroll: true }); };
+  const leaves = repos.map((repo) => {
+    const a = document.createElement('a');
+    a.className = 'leaf';
+    a.href = `https://github.com/HsuTing/${repo}`;
+    const text = document.createElement('span');
+    text.textContent = repo;
+    a.append(text);
+    return a;
+  });
+  el.append(...leaves, button);
+  map.append(el);
+  return { el, leaves, button };
+});
+
+function layout() {
+  const W = map.clientWidth;
+  const H = map.clientHeight;
+  const sizes = groups.map((g) => g[2].length);
+  const total = sizes.reduce((a, b) => a + b, 0);
+  let used = 0;
+  // Narrow screens stack the groups, since squarified tiles get too thin for their labels.
+  const rects = W < 480
+    ? sizes.map((n) => { const r = [0, (used / total) * H, W, (n / total) * H]; used += n; return r; })
+    : squarify(sizes, 0, 0, W, H);
+  const f = rects[open];
+  nodes.forEach(({ el, leaves }, i) => {
+    let r = rects[i];
+    if (f) r = [((r[0] - f[0]) * W) / f[2], ((r[1] - f[1]) * H) / f[3], (r[2] * W) / f[2], (r[3] * H) / f[3]];
+    place(el, r, f ? 0 : 3);
+    el.classList.toggle('open', i === open);
+    el.classList.toggle('away', !!f && i !== open);
+    const top = i === open ? 6 : W < 480 ? 38 : 52;
+    const inner = i === open || !f ? r : rects[i];
+    squarify(leaves.map(() => 1), 8, top, inner[2] - 22, inner[3] - top - (W < 480 ? 6 : 14)).forEach((b, k) => place(leaves[k], b, 3));
+    leaves.forEach((a) => { a.tabIndex = i === open ? 0 : -1; });
+  });
+  back.hidden = !f;
+  mapLabel.textContent = f ? groups[open][0] : 'Pick a group to look inside';
+}
+const close = () => {
+  if (open < 0) return;
+  const { button } = nodes[open];
+  open = -1;
+  layout();
+  button.focus({ preventScroll: true });
+};
+back.onclick = close;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+addEventListener('resize', layout);
+layout();
+</script>

@@ -1,0 +1,64 @@
+---
+---
+  <section class="deep d2" data-year="2018">
+    <article class="inner stop wide">
+      <p class="when">2018 – 2022</p>
+      <h2>Changing a site while it stays open</h2>
+      <p>Keeping a component library going by myself was pretty hard, and web tech was exploding back then. That’s partly why I joined meepShop, a platform for building online stores.</p>
+      <p>The site had to stay up, and a separate rewrite meant making every change twice. So I swapped it out piece by piece. That wasn’t easy either.</p>
+      <p class="role">Front-End Engineer at meepShop</p>
+      <div class="maphead"><p id="shoplabel" aria-live="polite"></p><button id="shopreset" class="pill" type="button" hidden>Start over</button></div>
+      <div id="shop" role="group" aria-label="A shop page made of old pieces to swap for new ones"></div>
+    </article>
+  </section>
+
+<style is:global>
+.d2{background:linear-gradient(var(--d1),var(--d2));min-height:80vh}
+
+/* shop page whose old pieces are swapped one at a time */
+#shop{display:grid;gap:.5rem;padding:.5rem;border-radius:1.1rem;background:rgb(255 255 255 / .08);
+  grid-template:"head head head" 3.6rem "banner banner cart" 8.5rem "a b c" 7rem "foot foot foot" 3.4rem / 1fr 1fr 1fr}
+.piece{position:relative;border:0;padding:.65rem .8rem;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;font-weight:700;line-height:1.2;overflow:hidden;
+  background:#b8b29c;color:#2b2a22;border-radius:0;transition:background-color 0s .2s,color 0s .2s,border-radius 0s .2s}
+.piece::after{content:"";flex:1;margin-top:.55rem;max-height:4.4rem;opacity:.28;background:repeating-linear-gradient(currentColor 0 .4rem,transparent .4rem 1rem);width:70%}
+.piece:hover{outline:3px solid var(--buoy);outline-offset:-3px}
+.piece.new{background:var(--c);color:#fff;border-radius:.8rem}
+.piece.turn{animation:turn .42s ease-in-out}
+@keyframes turn{50%{transform:rotateX(90deg)}}
+</style>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Shop page: every piece is swapped in place while the rest of the page stays as it is
+const shop = $('#shop');
+const shopReset = $('#shopreset');
+const pieces = [
+  ['head', 'Header', '#1d6873'], ['banner', 'Banner', '#2b5f86'], ['cart', 'Cart', '#6a5478'],
+  ['a', 'Product', '#28716a'], ['b', 'Product', '#28716a'], ['c', 'Product', '#28716a'], ['foot', 'Footer', '#4a5a86'],
+].map(([area, name, color]) => {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'piece';
+  el.textContent = name;
+  el.style.gridArea = area;
+  el.style.setProperty('--c', color);
+  el.onclick = () => { swapPiece(el, !el.classList.contains('new')); countPieces(); };
+  el.onanimationend = () => el.classList.remove('turn');
+  shop.append(el);
+  return el;
+});
+const swapPiece = (el, isNew) => {
+  if (el.classList.contains('new') === isNew) return;
+  el.classList.toggle('new', isNew);
+  el.classList.add('turn');
+};
+const countPieces = () => {
+  const done = pieces.filter((el) => el.classList.contains('new')).length;
+  pieces.forEach((el) => el.setAttribute('aria-pressed', el.classList.contains('new')));
+  $('#shoplabel').textContent = done ? `${done} of ${pieces.length}, still open` : 'Click a piece to swap it';
+  shopReset.hidden = !done;
+};
+shopReset.onclick = () => { pieces.forEach((el) => swapPiece(el, false)); countPieces(); pieces[0].focus({ preventScroll: true }); };
+countPieces();
+</script>

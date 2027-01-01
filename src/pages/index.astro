@@ -9,14 +9,37 @@ import FreelanceStop from '../components/FreelanceStop.astro';
 import SeaBed from '../components/SeaBed.astro';
 // Last, so the narrow-screen rules win over the component styles.
 import '../styles/responsive.css';
+
+// Facts for machine readers, which often miss what the page only implies.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'HsuTing',
+  url: 'https://hsuting.com',
+  jobTitle: 'Full Stack Engineer',
+  address: { '@type': 'PostalAddress', addressCountry: 'TW' },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Expo',
+    url: 'https://www.getexpo.com/',
+    description: 'AI platform for multi-unit restaurant operators',
+  },
+  knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'GraphQL', 'PostgreSQL'],
+  sameAs: [
+    'https://github.com/HsuTing',
+    'https://www.linkedin.com/in/ting-hsu-b3a640b1/',
+    'https://www.cake.me/s--BWwXBpo54VFfoFQDkrJO2A--/hsuting',
+  ],
+};
 ---
-<Layout title="HsuTing, full stack engineer" description="I’m a full stack engineer, and this is my personal site.">
+<Layout title="HsuTing, full stack engineer" description="HsuTing’s personal site. A full stack engineer in Taiwan, working at Expo.">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   <div class="torch" aria-hidden="true"></div>
   <canvas id="drift" aria-hidden="true"></canvas>
   <button id="theme" type="button"></button>
 
   <main>
-    <div class="rope" aria-hidden="true"><div class="gauge"><span id="year">2026</span><i></i></div></div>
+    <div class="rope" aria-hidden="true"><div class="gauge"><span id="year">2027</span><i></i></div></div>
     <Hero />
     <NowStop />
     <SetupStop />

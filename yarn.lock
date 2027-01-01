@@ -419,6 +419,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/m-plus-rounded-1c@npm:^6.0.1":
+  version: 6.0.1
+  resolution: "@fontsource/m-plus-rounded-1c@npm:6.0.1"
+  checksum: 10c0/6653116a97420aa5873a2875a44e656d19e42585e5a0ab38dde72528412c4cbe1a2b4de80ad0764e84d22fcedc664728aff9f8459bbc687e79e9e5d7dee57832
+  languageName: node
+  linkType: hard
+
 "@img/colour@npm:^1.1.0":
   version: 1.1.0
   resolution: "@img/colour@npm:1.1.0"
@@ -1652,6 +1659,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "hsuting-github-io@workspace:."
   dependencies:
+    "@fontsource/m-plus-rounded-1c": "npm:^6.0.1"
     astro: "npm:^7.0.0"
   languageName: unknown
   linkType: soft

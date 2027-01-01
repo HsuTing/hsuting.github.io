@@ -1,0 +1,8 @@
+@media (max-width:760px){
+  :root{--line:1.5rem;--gap:1.75rem;--logo:10.5rem;--waterline:30svh}
+  .cat{left:1.25rem}
+  .rope{top:calc(var(--waterline) + var(--logo)*.36)}
+  .inner{margin-right:1.25rem}
+  .intro{padding-top:6.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,38 @@
+:root{
+  --sky:#f3f7f4; --w0:#cbe6e4; --w1:#b2d9d8; --w2:#93c8ca;
+  --d0:#17525f; --d1:#114553; --d2:#0c3643; --d3:#082833; --d4:#051c25;
+  --ink:#0d2b33; --deep-ink:#e2f1ee; --buoy:#ff8a4c; --on-buoy:#0d2b33;
+  --front:rgb(178 217 216 / .45); --speck:255 255 255;
+  --line:29vw; --gap:14vw; --waterline:34svh; --logo:clamp(10rem,21vw,20rem);
+}
+[data-theme=dark]{
+  --sky:#0a1519; --w0:#0f2f39; --w1:#0d2832; --w2:#0b222b;
+  --d0:#091c24; --d1:#07171e; --d2:#061319; --d3:#040f14; --d4:#030b0f;
+  --ink:#dcebe8; --deep-ink:#dcebe8;
+  --front:rgb(15 47 57 / .5); --speck:150 235 215;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--d4)}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;font:400 1.0625rem/1.65 "M PLUS Rounded 1c",system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-weight:800;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.4vw,4.75rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.4rem,2.3vw,1.9rem)}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px;border-radius:.4rem}
+
+main{position:relative;overflow-x:clip}
+#drift,.torch{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#drift{z-index:1}
+.torch{z-index:1;display:none}
+[data-theme=dark] .torch{display:block;background:radial-gradient(circle 24rem at var(--mx,60%) var(--my,60%),rgb(120 215 205 / .17),rgb(120 215 205 / .05) 55%,transparent)}
+.inner{position:relative;z-index:2;margin-left:calc(var(--line) + var(--gap));margin-right:clamp(1.5rem,4vw,5rem);max-width:36rem}
+
+#theme{position:absolute;z-index:4;top:1.25rem;right:1.5rem;background:none;border:2px solid currentColor;border-radius:2rem;padding:.3rem 1rem}
+
+/* descent line */
+.rope{position:absolute;z-index:2;left:var(--line);top:calc(var(--waterline) + var(--logo)*.33);bottom:0;width:0;border-left:3px solid var(--buoy);margin-left:-1.5px}
+.gauge{position:sticky;top:50vh;width:0;height:0}
+.gauge i{position:absolute;left:-10.5px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--buoy);box-shadow:0 0 0 6px rgb(255 138 76 / .25)}

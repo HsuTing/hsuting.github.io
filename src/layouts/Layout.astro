@@ -1,0 +1,30 @@
+---
+import '@fontsource/m-plus-rounded-1c/latin-400.css';
+import '@fontsource/m-plus-rounded-1c/latin-700.css';
+import '@fontsource/m-plus-rounded-1c/latin-800.css';
+import '../styles/global.css';
+
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Inline so the theme is set before the first paint. -->
+  <script is:inline>
+    const saved = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <slot />
+</body>
+</html>

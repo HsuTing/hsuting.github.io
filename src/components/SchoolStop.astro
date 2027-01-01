@@ -1,0 +1,75 @@
+---
+---
+  <section class="deep d1" data-year="2022">
+    <article class="inner stop wide">
+      <p class="when">2022</p>
+      <h2>The school I’d been watching for years</h2>
+      <p>I’d had my eye on 42 since university. It’s a programming school where people learn from each other. I passed the online test back then, but next was a month in France, in French. So I didn’t go.</p>
+      <p>Then COVID moved that month online. They call it the Piscine, French for swimming pool. So I jumped in, at 42 Tokyo.</p>
+      <p>I don’t speak Japanese, and not everyone spoke English. Funny enough, code felt more like our common language. And just daring to speak made me willing to try working in English, like at Expo.</p>
+      <p class="role">42 Tokyo</p>
+      <div class="maphead"><p id="talklabel" aria-live="polite"></p></div>
+      <div id="talk" role="group" aria-label="Two people reviewing the same code in different languages">
+        <button class="say ask" type="button"></button>
+        <pre is:raw><code>int count(char *text)
+{
+    int i = 0;
+<mark>    while (text[i])
+        i++;</mark>
+    return i;
+}</code></pre>
+        <button class="say reply" type="button"></button>
+      </div>
+    </article>
+  </section>
+
+<style is:global>
+.d1{background:linear-gradient(var(--d0),var(--d1));min-height:75vh}
+
+/* two people, one piece of code */
+#talk{display:flex;flex-direction:column;gap:.7rem}
+.say{position:relative;width:min(23rem,86%);min-height:3.4rem;padding:.7rem 1.1rem;border:0;border-radius:1.3rem;color:#fff;font-weight:700;line-height:1.35;text-align:left}
+.ask{align-self:flex-start;border-bottom-left-radius:.2rem;background:#1d6873}
+.reply{align-self:flex-end;border-top-right-radius:.2rem;background:#6a5478}
+.say:hover{outline:3px solid var(--buoy);outline-offset:-3px}
+.say.fresh{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.3}}
+#talk pre{margin:0;padding:1rem 1.2rem;border-radius:1rem;background:#04161d;color:#dcebe8;font:400 .95rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+#talk code{font:inherit}
+#talk mark{background:none;color:var(--buoy)}
+</style>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Code review: the languages change, the code never does
+const tongues = [
+  ['ja', '日本語', 'このループは何をしてるの？', '文字列の終わりまで数えてるよ。'],
+  ['en', 'English', 'What does this loop do?', 'It counts to the end of the text.'],
+  ['fr', 'Français', 'Elle fait quoi, cette boucle ?', 'Elle compte jusqu’à la fin du texte.'],
+  ['zh-Hant', '中文', '這個迴圈在做什麼？', '它會一直數到字串結束。'],
+];
+const bubbles = [...document.querySelectorAll('.say')];
+const spoken = [0, 1];
+let talked = false;
+const speak = () => {
+  bubbles.forEach((el, i) => {
+    const [lang, , ...lines] = tongues[spoken[i]];
+    el.lang = lang;
+    el.textContent = lines[i];
+  });
+  $('#talklabel').textContent = talked
+    ? `${tongues[spoken[0]][1]} and ${tongues[spoken[1]][1]}, same code`
+    : 'Click a bubble to change its language';
+};
+bubbles.forEach((el, i) => {
+  el.onclick = () => {
+    do spoken[i] = (spoken[i] + 1) % tongues.length; while (spoken[i] === spoken[1 - i]);
+    talked = true;
+    speak();
+    el.classList.add('fresh');
+  };
+  el.onanimationend = () => el.classList.remove('fresh');
+});
+speak();
+</script>

@@ -52,3 +52,6 @@ section{padding:16vh 0}
 .maphead p{margin:0}
 
 .pill{background:none;border:2px solid currentColor;border-radius:2rem;padding:.15rem .9rem;white-space:nowrap}
+
+.thermocline{height:38vh;background:linear-gradient(var(--w2),var(--d0))}
+.deep,.bed{color:var(--deep-ink)}
